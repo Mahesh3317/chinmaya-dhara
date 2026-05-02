@@ -1,0 +1,62 @@
+:root {
+  --background: #FAFAF5;
+  --foreground: #333333;
+  --saffron: #FF9933;
+  --saffron-light: #FFB366;
+  --saffron-dark: #CC7A29;
+  --surface: #FFFFFF;
+  --border: #E0E0E0;
+  --text-muted: #666666;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1A1A17;
+    --foreground: #EFEFEF;
+    --saffron: #FF9933;
+    --saffron-light: #FFB366;
+    --saffron-dark: #CC7A29;
+    --surface: #262624;
+    --border: #333333;
+    --text-muted: #AAAAAA;
+  }
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}

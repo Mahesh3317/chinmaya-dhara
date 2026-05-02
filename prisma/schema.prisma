@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      String   @default("MEMBER") // ADMIN, TEACHER, MEMBER
+  bio       String?
+  posts     Post[]
+  comments  Comment[]
+  following Follow[] @relation("Following")
+  followers Follow[] @relation("Followers")
+  createdAt DateTime @default(now())
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  authorId    String
+  author      User     @relation(fields: [authorId], references: [id])
+  content     String
+  mediaUrl    String?
+  type        String   @default("TEXT") // TEXT, IMAGE, VIDEO, AUDIO
+  tags        String   @default("")
+  isDaily     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  comments    Comment[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  text      String
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Follow {
+  followerId String
+  follower   User   @relation("Following", fields: [followerId], references: [id])
+  teacherId  String
+  teacher    User   @relation("Followers", fields: [teacherId], references: [id])
+
+  @@id([followerId, teacherId])
+}
